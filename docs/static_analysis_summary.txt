@@ -1,0 +1,78 @@
+STATIC ANALYSIS SUMMARY: coldstore_legacy.py
+Total lines: 331 | Functions: 8 | Module-level variables: 6
+
+1) FUNCTIONS
+Function                     Start   End   LOC
+----------------------------------------------
+init_system_data                24    84    61
+load_data_from_disk             87   104    18
+save_data_to_disk              106   114     9
+process_inbound                117   178    62
+process_outbound_order         180   214    35
+simulate_sensor_telemetry      217   271    55
+view_inventory_status          274   291    18
+main_menu                      294   328    35
+----------------------------------------------
+Total LOC in functions                     293
+
+2) GLOBAL VARIABLES PER FUNCTION
+   declared = names in the 'global' statement; used = lines that reference the name
+init_system_data()
+   declared: global_inventory, global_sensors
+   used    : global_inventory @ 27
+load_data_from_disk()
+   declared: global_inventory
+   used    : DATA_FILE_PATH @ 90, 92
+   used    : global_inventory @ 95
+save_data_to_disk()
+   declared: global_inventory
+   used    : DATA_FILE_PATH @ 110
+   used    : global_inventory @ 111
+process_inbound()
+   declared: global_inventory
+   used    : global_inventory @ 129, 133, 135, 157
+process_outbound_order()
+   declared: global_inventory
+   used    : global_inventory @ 187, 191
+simulate_sensor_telemetry()
+   declared: global_inventory, global_sensors
+   used    : global_inventory @ 256
+   used    : global_sensors @ 252
+view_inventory_status()
+   declared: global_inventory
+   used    : global_inventory @ 281
+main_menu()
+   declared: -
+   used    : DATA_FILE_PATH @ 300
+   used    : global_current_user @ 300
+Never used in any function: global_system_logs (line 18), global_is_locked (line 20)
+
+3) DECISION POINTS PER FUNCTION
+Function                          if    elif     for   while  except   Total
+----------------------------------------------------------------------------
+init_system_data                   0       0       0       0       0       0
+load_data_from_disk                1       0       0       0       1       2
+save_data_to_disk                  0       0       0       0       1       1
+process_inbound                    3       1       0       0       2       6
+process_outbound_order             3       0       0       0       1       4
+simulate_sensor_telemetry          3       2       2       0       0       7
+view_inventory_status              1       0       1       0       0       2
+main_menu                          1       5       0       1       0       7
+----------------------------------------------------------------------------
+Total                             12       8       3       1       5      29
+
+4) INTERNAL CALLS (caller -> callee @ line)
+load_data_from_disk -> init_system_data @ 101
+load_data_from_disk -> init_system_data @ 103
+load_data_from_disk -> save_data_to_disk @ 104
+process_inbound -> save_data_to_disk @ 134
+process_inbound -> save_data_to_disk @ 172
+process_outbound_order -> save_data_to_disk @ 208
+simulate_sensor_telemetry -> save_data_to_disk @ 270
+main_menu -> load_data_from_disk @ 295
+main_menu -> view_inventory_status @ 313
+main_menu -> process_inbound @ 315
+main_menu -> process_outbound_order @ 317
+main_menu -> simulate_sensor_telemetry @ 319
+main_menu -> save_data_to_disk @ 321
+main_menu -> save_data_to_disk @ 325
